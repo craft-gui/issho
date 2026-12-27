@@ -54,6 +54,7 @@ impl<T: AccessWindow, U: AccessNodeContext> AccessTreeInternal<T, U> {
                 node.role(),
                 Role::GenericContainer | Role::Group | Role::Heading | Role::Label | Role::Image
             ) && matches!(node.scroll_data(), ScrollData::None)
+                && !node.is_keyboard_focusable()
                 && node.selection_data().is_none()
                 && node.expanded() == ExpandCollapseState::LeafNode
                 && node.live_setting() == LiveSetting::Off

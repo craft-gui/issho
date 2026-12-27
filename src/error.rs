@@ -4,4 +4,6 @@ use crate::AccessKey;
 pub enum IsshoError {
     /// The node no longer exists.
     MissingAccessNode(AccessKey),
+    /// This node has no context menu of its own.
+    NoContextMenu,
 }

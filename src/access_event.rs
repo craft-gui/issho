@@ -11,6 +11,9 @@ pub enum AccessEvent {
     Toggle,
     /// Performs a singular action e.g. a button click.
     Invoke,
+    /// Show the node's context menu. Return `Ok(())` when handled, or
+    /// [`IsshoError::NoContextMenu`](crate::IsshoError::NoContextMenu) to try the parent.
+    ShowContextMenu,
     SetRangeValue(f64),
     /// Deselects any selected items and then selects the current element.
     Select,

@@ -211,6 +211,9 @@ impl ApplicationHandler for App {
                 let amount = match (event, element_id) {
                     (AccessEvent::Invoke, Some(CounterElementId::DecrementButton)) => -1,
                     (AccessEvent::Invoke, Some(CounterElementId::IncrementButton)) => 1,
+                    (AccessEvent::ShowContextMenu, _) => {
+                        return Err(issho::IsshoError::NoContextMenu);
+                    }
                     _ => return Ok(()),
                 };
 

@@ -18,44 +18,7 @@ use windows::Win32::System::Com::{
 };
 use windows::Win32::System::Ole::{SafeArrayCreateVector, SafeArrayDestroy, SafeArrayPutElement};
 use windows::Win32::System::Variant::{VARIANT, VT_I4, VT_R8, VT_UNKNOWN};
-use windows::Win32::UI::Accessibility::{
-    Assertive as UiaAssertive, ExpandCollapseState, IExpandCollapseProvider,
-    IExpandCollapseProvider_Impl, IInvokeProvider, IInvokeProvider_Impl,
-    IRawElementProviderFragment, IRawElementProviderFragment_Impl, IRawElementProviderFragmentRoot,
-    IRawElementProviderFragmentRoot_Impl, IRawElementProviderSimple,
-    IRawElementProviderSimple_Impl, IScrollItemProvider, IScrollItemProvider_Impl, IScrollProvider,
-    IScrollProvider_Impl, ISelectionItemProvider, ISelectionItemProvider_Impl, ISelectionProvider,
-    ISelectionProvider_Impl, ITextProvider, ITextProvider_Impl, ITextRangeProvider,
-    ITextRangeProvider_Impl, IToggleProvider, IToggleProvider_Impl, NavigateDirection,
-    NavigateDirection_FirstChild, NavigateDirection_LastChild, NavigateDirection_NextSibling,
-    NavigateDirection_Parent, NavigateDirection_PreviousSibling, Off as UiaOff,
-    Polite as UiaPolite, ProviderOptions, ProviderOptions_ServerSideProvider,
-    ProviderOptions_UseComThreading, ScrollAmount, ScrollAmount_LargeDecrement,
-    ScrollAmount_LargeIncrement, ScrollAmount_NoAmount, ScrollAmount_SmallDecrement,
-    ScrollAmount_SmallIncrement, SupportedTextSelection, SupportedTextSelection_Single,
-    TextPatternRangeEndpoint, TextUnit, TextUnit_Character, ToggleState, ToggleState_Off,
-    ToggleState_On, UIA_AutomationFocusChangedEventId, UIA_ButtonControlTypeId,
-    UIA_CheckBoxControlTypeId, UIA_ComboBoxControlTypeId, UIA_ControlTypePropertyId,
-    UIA_E_ELEMENTNOTAVAILABLE, UIA_EVENT_ID, UIA_EditControlTypeId, UIA_ExpandCollapsePatternId,
-    UIA_FrameworkIdPropertyId, UIA_GroupControlTypeId, UIA_HasKeyboardFocusPropertyId,
-    UIA_HyperlinkControlTypeId, UIA_ImageControlTypeId, UIA_Invoke_InvokedEventId,
-    UIA_InvokePatternId, UIA_IsContentElementPropertyId, UIA_IsControlElementPropertyId,
-    UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_IsOffscreenPropertyId, UIA_ListControlTypeId,
-    UIA_ListItemControlTypeId, UIA_LiveRegionChangedEventId, UIA_LiveSettingPropertyId,
-    UIA_MenuControlTypeId, UIA_MenuItemControlTypeId, UIA_NamePropertyId,
-    UIA_NativeWindowHandlePropertyId, UIA_PATTERN_ID, UIA_PROPERTY_ID, UIA_PaneControlTypeId,
-    UIA_ProgressBarControlTypeId, UIA_RadioButtonControlTypeId, UIA_ScrollBarControlTypeId,
-    UIA_ScrollItemPatternId, UIA_ScrollPatternId, UIA_ScrollPatternNoScroll,
-    UIA_SelectionItem_ElementAddedToSelectionEventId,
-    UIA_SelectionItem_ElementRemovedFromSelectionEventId, UIA_SelectionItem_ElementSelectedEventId,
-    UIA_SelectionItemPatternId, UIA_SelectionPatternId, UIA_SeparatorControlTypeId,
-    UIA_SliderControlTypeId, UIA_TEXTATTRIBUTE_ID, UIA_TabControlTypeId, UIA_TabItemControlTypeId,
-    UIA_TextControlTypeId, UIA_TextPatternId, UIA_TogglePatternId, UIA_ToggleToggleStatePropertyId,
-    UIA_ToolBarControlTypeId, UIA_TreeControlTypeId, UIA_TreeItemControlTypeId,
-    UIA_ValueValuePropertyId, UIA_WindowControlTypeId, UiaAppendRuntimeId, UiaHostProviderFromHwnd,
-    UiaPoint, UiaRaiseAutomationEvent, UiaRaiseAutomationPropertyChangedEvent, UiaRect,
-    UiaReturnRawElementProvider, UiaRootObjectId,
-};
+use windows::Win32::UI::Accessibility::{Assertive as UiaAssertive, ExpandCollapseState, IExpandCollapseProvider, IExpandCollapseProvider_Impl, IInvokeProvider, IInvokeProvider_Impl, IRawElementProviderFragment, IRawElementProviderFragment_Impl, IRawElementProviderFragmentRoot, IRawElementProviderFragmentRoot_Impl, IRawElementProviderSimple, IRawElementProviderSimple2, IRawElementProviderSimple2_Impl, IRawElementProviderSimple_Impl, IScrollItemProvider, IScrollItemProvider_Impl, IScrollProvider, IScrollProvider_Impl, ISelectionItemProvider, ISelectionItemProvider_Impl, ISelectionProvider, ISelectionProvider_Impl, ITextProvider, ITextProvider_Impl, ITextRangeProvider, ITextRangeProvider_Impl, IToggleProvider, IToggleProvider_Impl, NavigateDirection, NavigateDirection_FirstChild, NavigateDirection_LastChild, NavigateDirection_NextSibling, NavigateDirection_Parent, NavigateDirection_PreviousSibling, Off as UiaOff, Polite as UiaPolite, ProviderOptions, ProviderOptions_ServerSideProvider, ProviderOptions_UseComThreading, ScrollAmount, ScrollAmount_LargeDecrement, ScrollAmount_LargeIncrement, ScrollAmount_NoAmount, ScrollAmount_SmallDecrement, ScrollAmount_SmallIncrement, SupportedTextSelection, SupportedTextSelection_Single, TextPatternRangeEndpoint, TextUnit, TextUnit_Character, ToggleState, ToggleState_Off, ToggleState_On, UIA_AutomationFocusChangedEventId, UIA_ButtonControlTypeId, UIA_CheckBoxControlTypeId, UIA_ComboBoxControlTypeId, UIA_ControlTypePropertyId, UIA_E_ELEMENTNOTAVAILABLE, UIA_EVENT_ID, UIA_EditControlTypeId, UIA_ExpandCollapsePatternId, UIA_FrameworkIdPropertyId, UIA_GroupControlTypeId, UIA_HasKeyboardFocusPropertyId, UIA_HyperlinkControlTypeId, UIA_ImageControlTypeId, UIA_Invoke_InvokedEventId, UIA_InvokePatternId, UIA_IsContentElementPropertyId, UIA_IsControlElementPropertyId, UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_IsOffscreenPropertyId, UIA_ListControlTypeId, UIA_ListItemControlTypeId, UIA_LiveRegionChangedEventId, UIA_LiveSettingPropertyId, UIA_MenuControlTypeId, UIA_MenuItemControlTypeId, UIA_NamePropertyId, UIA_NativeWindowHandlePropertyId, UIA_PATTERN_ID, UIA_PROPERTY_ID, UIA_PaneControlTypeId, UIA_ProgressBarControlTypeId, UIA_RadioButtonControlTypeId, UIA_ScrollBarControlTypeId, UIA_ScrollItemPatternId, UIA_ScrollPatternId, UIA_ScrollPatternNoScroll, UIA_SelectionItem_ElementAddedToSelectionEventId, UIA_SelectionItem_ElementRemovedFromSelectionEventId, UIA_SelectionItem_ElementSelectedEventId, UIA_SelectionItemPatternId, UIA_SelectionPatternId, UIA_SeparatorControlTypeId, UIA_SliderControlTypeId, UIA_TEXTATTRIBUTE_ID, UIA_TabControlTypeId, UIA_TabItemControlTypeId, UIA_TextControlTypeId, UIA_TextPatternId, UIA_TogglePatternId, UIA_ToggleToggleStatePropertyId, UIA_ToolBarControlTypeId, UIA_TreeControlTypeId, UIA_TreeItemControlTypeId, UIA_ValueValuePropertyId, UIA_WindowControlTypeId, UiaAppendRuntimeId, UiaHostProviderFromHwnd, UiaPoint, UiaRaiseAutomationEvent, UiaRaiseAutomationPropertyChangedEvent, UiaRect, UiaReturnRawElementProvider, UiaRootObjectId, UIA_LabeledByPropertyId};
 use windows::Win32::UI::Accessibility::{
     ExpandCollapseState_Collapsed, ExpandCollapseState_Expanded, ExpandCollapseState_LeafNode,
     ExpandCollapseState_PartiallyExpanded, HeadingLevel1, StructureChangeType_ChildrenInvalidated,
@@ -64,7 +27,7 @@ use windows::Win32::UI::Accessibility::{
     UIA_AriaPropertiesPropertyId, UIA_AriaRolePropertyId, UIA_E_NOTSUPPORTED,
     UIA_ExpandCollapseExpandCollapseStatePropertyId, UIA_FullDescriptionPropertyId,
     UIA_HeadingLevelPropertyId, UIA_LocalizedControlTypePropertyId, UIA_SelectionItemIsSelectedPropertyId,
-    UiaClientsAreListening, UiaRaiseStructureChangedEvent,
+    UIA_MenuClosedEventId, UIA_MenuOpenedEventId, UiaClientsAreListening, UiaRaiseStructureChangedEvent,
 };
 use windows::Win32::UI::Accessibility::{
     IGridItemProvider, IGridItemProvider_Impl, IGridProvider, IGridProvider_Impl,
@@ -98,7 +61,8 @@ use crate::platforms::AccessPlatform;
 use crate::platforms::calendar::{CalendarGrid, calendar_for};
 use crate::{
     AccessEvent, AccessKey, AccessProperty, AccessPropertyValue, AccessRect, AccessTree,
-    AccessWindow, LiveSetting, RangeValue, Role, ScrollData, ScrollEvent, SelectionData,
+    AccessWindow, IsshoError, LiveSetting, RangeValue, Role, ScrollData, ScrollEvent,
+    SelectionData,
 };
 
 // https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-providersoverview
@@ -257,6 +221,19 @@ fn element_not_available() -> windows_core::Error {
 
 fn pattern_not_supported() -> windows_core::Error {
     windows_core::Error::from_hresult(windows_core::HRESULT(UIA_E_NOTSUPPORTED as i32))
+}
+
+fn ensure_enabled<T: AccessWindow, U: AccessNodeContext>(
+    tree: &AccessTree<T, U>,
+    node: AccessKey,
+) -> windows_core::Result<()> {
+    let node = tree.get_node(node).ok_or_else(element_not_available)?;
+    if !node.enabled() {
+        return Err(windows_core::Error::from_hresult(windows_core::HRESULT(
+            UIA_E_ELEMENTNOTENABLED as i32,
+        )));
+    }
+    Ok(())
 }
 
 fn find_selection_group<T: AccessWindow, U: AccessNodeContext>(
@@ -531,6 +508,25 @@ impl WindowsPlatform {
             }),
         }
     }
+
+    fn raise_event<T: AccessWindow, U: AccessNodeContext>(
+        &self,
+        node: AccessKey,
+        event: UIA_EVENT_ID,
+        tree: &AccessTree<T, U>,
+    ) -> Result<(), ()> {
+        let Some(node) = tree.navigation_target(node) else {
+            return Ok(());
+        };
+        let provider: IRawElementProviderSimple = WindowsProvider {
+            platform: self.state.clone(),
+            access_tree: tree.downgrade(),
+            node,
+            text_range: None,
+        }
+        .into();
+        unsafe { UiaRaiseAutomationEvent(&provider, event) }.map_err(|_| ())
+    }
 }
 
 impl Default for WindowsPlatform {
@@ -557,7 +553,8 @@ impl Default for WindowsPlatform {
     IInvokeProvider,
     IScrollProvider,
     IScrollItemProvider,
-    IExpandCollapseProvider
+    IExpandCollapseProvider,
+    IRawElementProviderSimple2,
 )]
 struct WindowsProvider<T, U>
 where
@@ -590,15 +587,7 @@ impl<T: AccessWindow, U: AccessNodeContext> WindowsProvider<T, U> {
 
     fn enabled_action_target(&self) -> windows_core::Result<AccessTree<T, U>> {
         let tree = self.access_tree()?;
-        if !tree
-            .get_node(self.node)
-            .ok_or_else(element_not_available)?
-            .enabled()
-        {
-            return Err(windows_core::Error::from_hresult(windows_core::HRESULT(
-                UIA_E_ELEMENTNOTENABLED as i32,
-            )));
-        }
+        ensure_enabled(&tree, self.node)?;
         Ok(tree)
     }
 
@@ -755,19 +744,17 @@ impl<T: AccessWindow, U: AccessNodeContext> AccessPlatform<T, U> for WindowsPlat
     }
 
     fn focus_changed(&self, node: AccessKey, access_tree: &AccessTree<T, U>) -> Result<(), ()> {
-        let Some(node) = access_tree.navigation_target(node) else {
-            return Ok(());
-        };
-        let provider: IRawElementProviderSimple = WindowsProvider {
-            platform: self.state.clone(),
-            access_tree: access_tree.downgrade(),
-            node,
-            text_range: None,
-        }
-        .into();
+        self.raise_event(node, UIA_AutomationFocusChangedEventId, access_tree)
+    }
 
-        unsafe { UiaRaiseAutomationEvent(&provider, UIA_AutomationFocusChangedEventId) }
-            .map_err(|_| ())
+    fn menu_visibility_changed(
+        &self,
+        node: AccessKey,
+        visible: bool,
+        tree: &AccessTree<T, U>,
+    ) -> Result<(), ()> {
+        let event = if visible { UIA_MenuOpenedEventId } else { UIA_MenuClosedEventId };
+        self.raise_event(node, event, tree)
     }
 
     fn property_changed(
@@ -865,10 +852,11 @@ where
 
         // https://www.w3.org/TR/core-aam-1.2/#role-map-option
         if pattern_id == UIA_InvokePatternId
-            && matches!(
+            && (matches!(
                 node.role(),
                 Role::Button | Role::Link | Role::Option | Role::GridCell
-            )
+            ) || (node.role() == Role::MenuItem
+                && node.expanded() == NodeExpandCollapseState::LeafNode))
         {
             let provider: IInvokeProvider = self.to_interface();
             return provider.cast();
@@ -947,6 +935,31 @@ where
         let role = node.role();
 
         if property_id == UIA_NamePropertyId {
+            // Identifies the Name property, which is a string that holds the name of the automation element.
+            // The Name property should be the same as the label text on screen. For example, Name should be
+            // "Browse" for a button element with the label "Browse". The Name property must not include the
+            // mnemonic character for the access keys (that is, "&"), which is underlined in the UI text presentation.
+            // Also, the Name property should not be an extended or modified version of the on-screen label because
+            // the inconsistency between the name and the label can cause confusion among client applications and users.
+            // When the corresponding label text is not visible on screen, or when it is replaced by graphics,
+            // alternative text should be chosen. The alternative text should be concise, intuitive, and localized
+            // to the application UI language, or to the operating system default UI language. The alternative text
+            // should not be a detailed description of the visual details, but a concise description of the UI function
+            // or feature as if it were labeled by simple text. For example, the Windows Start menu
+            // button is named "Start" (button) instead of "Windows Logo on blue round sphere graphics" (button).
+            // For more information, see Creating Text Equivalents for Images.
+            // When a UI label uses text graphics (for example, using ">>" for a button that adds an item from left to right),
+            // the Name property should be overridden by an appropriate text alternative (for example, "Add"). However the practice of using text graphics as a UI label is discouraged due to both localization and accessibility concerns.
+            // The Name property must not include the control role or type information, such as "button" or "list"; otherwise,
+            // it will conflict with the text from the LocalizedControlType property when these two properties are
+            // appended (many existing assistive technologies do this).
+            // The Name property cannot be used as a unique identifier among siblings. However, as long as it is
+            // consistent with the UI presentation, the same Name value can be supported among peers. For test automation,
+            // the clients should consider using the AutomationId or RuntimeId property.
+            // Text controls do not always have to have the Name property be identical to the text
+            // that is displayed within the control, so long as the Text pattern is also supported.
+            // Variant type: VT_BSTR
+            // Default value: empty string
             drop(node);
             let name = access_tree
                 .accessible_name(self.node)
@@ -1068,11 +1081,21 @@ where
             return Ok(bool_variant(selection_group_item.is_selected));
         }
         if property_id == UIA_LiveSettingPropertyId {
+            // Identifies the LiveSetting property, which is supported by an automation element that
+            // represents a live region. The LiveSetting property indicates the "politeness" level
+            // that a client should use to notify the user of changes to the live region. This property
+            // can be one of the values from the LiveSetting enumeration. Supported starting with Windows 8.
+            // Variant type: VT_I4
+            // Default value: 0
             return Ok(i32_variant(uia_live_setting(node.live_setting())));
         }
         if property_id == UIA_NativeWindowHandlePropertyId
             && access_tree.get_parent(self.node).is_none()
         {
+            // Identifies the NativeWindowHandle property, which is an integer that represents the
+            // handle (HWND) of the automation element window, if it exists; otherwise, this property is 0.
+            // Variant type: VT_I4
+            // Default value: 0
             let Some(window) = access_tree.get_root_window(self.node) else {
                 return Err(windows_core::Error::from_hresult(windows_core::HRESULT(
                     UIA_E_ELEMENTNOTAVAILABLE as i32,
@@ -1081,15 +1104,42 @@ where
             return Ok(i32_variant(get_window_handle(&window)?.0 as isize as i32));
         }
         if property_id == UIA_ControlTypePropertyId {
+            // Identifies the ControlType property, which is a class that identifies the type of the
+            // automation element. ControlType defines characteristics of the UI elements by well
+            // known UI control primitives such as button or check box.
+            // Variant type: VT_I4
+            // Default value: UIA_CustomControlTypeId
+            //
+            // Note:
+            // Use the default value only if the automation element represents a completely new type of control.
             return Ok(i32_variant(control_type(role)));
         }
         if property_id == UIA_IsControlElementPropertyId {
+            // Identifies the IsControlElement property, which is a Boolean value that specifies
+            // whether the element appears in the control view of the automation element tree.
+            // For more information, see UI Automation Tree Overview.
+            // Variant type: VT_BOOL
+            // Default value: TRUE
             return Ok(bool_variant(true));
         }
         if property_id == UIA_IsContentElementPropertyId {
+            // Identifies the IsContentElement property, which is a Boolean value that specifies
+            // whether the element appears in the content view of the automation element tree.
+            // For more information, see UI Automation Tree Overview.
+            //
+            // Note:
+            // For an element to appear in the content view, both the IsContentElement property
+            // and the IsControlElement property must be TRUE.
             return Ok(bool_variant(is_content_element(role)));
         }
         if property_id == UIA_IsEnabledPropertyId {
+            // Identifies the IsEnabled property, which is a Boolean value that indicates whether the
+            // UI item referenced by the automation element is enabled and can be interacted with.
+            // When the enabled state of a control is FALSE, it is assumed that child controls are
+            // also not enabled. Clients should not expect property-changed events from child elements
+            // when the state of the parent control changes.
+            // Variant type: VT_BOOL
+            // Default value: FALSE
             return Ok(bool_variant(node.enabled()));
         }
         if property_id == UIA_IsKeyboardFocusablePropertyId {
@@ -1111,6 +1161,20 @@ where
             return Ok(bool_variant(
                 uia_focus(&access_tree, root) == Some(self.node),
             ));
+        }
+
+        if property_id == UIA_LabeledByPropertyId {
+            // Identifies the LabeledBy property, which is an automation element that contains the
+            // text label for this element.
+            // This property can be used to retrieve, for example, the static text label for a combo box.
+            // Variant type: VT_UNKNOWN
+            // Default value: NULL
+            for label in access_tree.labelled_by(self.node) {
+                if label != self.node && access_tree.navigation_target(label) == Some(label) {
+                    let provider: IUnknown = self.provider_for(label).into();
+                    return Ok(provider.into());
+                }
+            }
         }
 
         Ok(VARIANT::default())
@@ -1138,6 +1202,37 @@ where
         };
 
         unsafe { UiaHostProviderFromHwnd(get_window_handle(&window)?) }
+    }
+}
+
+// Extends the IRawElementProviderSimple interface to enable programmatically invoking context menus.
+impl<T, U> IRawElementProviderSimple2_Impl for WindowsProvider_Impl<T, U>
+where
+    T: AccessWindow,
+    U: AccessNodeContext,
+{
+    /// Programmatically invokes a context menu on the target element.
+    #[allow(non_snake_case)]
+    fn ShowContextMenu(&self) -> windows_core::Result<()> {
+        // This method returns an error code if the context menu could not be invoked.
+        //
+        // If no context menu is available directly on the element on which ShowContextMenu was invoked,
+        // the provider should attempt to invoke a context menu on the UI Automation parent of the current item.
+        let tree = self.access_tree()?;
+        let mut target = self.node;
+        loop {
+            ensure_enabled(&tree, target)?;
+            match tree.dispatch_access_event(target, AccessEvent::ShowContextMenu) {
+                Ok(()) => return Ok(()),
+                Err(IsshoError::MissingAccessNode(_)) => return Err(element_not_available()),
+                Err(IsshoError::NoContextMenu) => {
+                    let parent = tree.get_parent(target).ok_or_else(pattern_not_supported)?;
+                    target = tree
+                        .navigation_target(parent)
+                        .ok_or_else(element_not_available)?;
+                }
+            }
+        }
     }
 }
 
@@ -2085,6 +2180,11 @@ where
         //   * The action requires user interaction.
         //   * The action is time-consuming and will cause the calling client to block for a significant length of time.
         let access_tree = self.enabled_action_target()?;
+        if access_tree.get_node(self.node).is_some_and(|node| {
+            node.role() == Role::MenuItem && node.expanded() != NodeExpandCollapseState::LeafNode
+        }) {
+            return Err(pattern_not_supported());
+        }
         access_tree
             .dispatch_access_event(self.node, AccessEvent::Invoke)
             .map_err(|_| element_not_available())?;
@@ -2471,6 +2571,75 @@ mod tests {
         })
         .join()
         .unwrap();
+    }
+
+    fn context_menu_provider(
+        tree: &AccessTree<TestWindow, ()>,
+        node: AccessKey,
+    ) -> IRawElementProviderSimple2 {
+        let provider: IRawElementProviderSimple = WindowsProvider {
+            platform: WindowsPlatform::new().state,
+            access_tree: tree.downgrade(),
+            node,
+            text_range: None,
+        }
+        .into();
+        provider.cast().unwrap()
+    }
+
+    #[test]
+    fn context_menu_stops_at_the_first_handler() {
+        let tree = AccessTree::<TestWindow, ()>::new();
+        let root = tree.insert_node(crate::AccessNode::new(), None);
+        let parent = tree.insert_node(crate::AccessNode::new(), Some(root));
+        let node = tree.insert_node(crate::AccessNode::new(), Some(parent));
+        let provider = context_menu_provider(&tree, node);
+
+        let path = [node, parent, root];
+        for (index, &owner) in path.iter().enumerate() {
+            let calls = Rc::new(core::cell::RefCell::new(std::vec::Vec::new()));
+            tree.set_on_access_event({
+                let calls = calls.clone();
+                move |_, key, event| {
+                    calls.borrow_mut().push(key);
+                    if matches!(event, AccessEvent::ShowContextMenu) && key == owner {
+                        Ok(())
+                    } else {
+                        Err(IsshoError::NoContextMenu)
+                    }
+                }
+            });
+            unsafe { provider.ShowContextMenu() }.unwrap();
+            assert_eq!(calls.borrow().as_slice(), &path[..=index]);
+        }
+    }
+
+    #[test]
+    fn context_menu_distinguishes_unhandled_disabled_and_missing_nodes() {
+        let tree = AccessTree::<TestWindow, ()>::new();
+        let parent = tree.insert_node(crate::AccessNode::new(), None);
+        let node = tree.insert_node(crate::AccessNode::new(), Some(parent));
+        let provider = context_menu_provider(&tree, node);
+        let error = || unsafe { provider.ShowContextMenu() }.unwrap_err().code();
+
+        assert_eq!(error(), windows_core::HRESULT(UIA_E_NOTSUPPORTED as i32));
+        tree.get_node_mut(parent).unwrap().set_enabled(false);
+        assert_eq!(
+            error(),
+            windows_core::HRESULT(UIA_E_ELEMENTNOTENABLED as i32)
+        );
+        tree.get_node_mut(parent).unwrap().set_enabled(true);
+        tree.set_on_access_event(move |_, key, _| {
+            if key == node {
+                Err(IsshoError::MissingAccessNode(key))
+            } else {
+                Ok(())
+            }
+        });
+        assert_eq!(error(), element_not_available().code());
+        tree.set_on_access_event(|_, _, _| Ok(()));
+        tree.remove_node(node);
+        assert_eq!(error(), element_not_available().code());
     }
 
     #[test]

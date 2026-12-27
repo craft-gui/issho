@@ -542,6 +542,13 @@ impl<T: AccessWindow, U: AccessNodeContext> AccessTree<T, U> {
         self.internal.borrow().get_focus(root)
     }
 
+    /// Notify the platform after showing a menu or just before detaching it.
+    /// Pass the menu node itself, while it still belongs to its window.
+    pub fn notify_menu_visibility_changed(&self, node: AccessKey, visible: bool) {
+        let platform = self.internal.borrow().platform.clone();
+        let _ = platform.menu_visibility_changed(node, visible, self);
+    }
+
     /// Sets the name of the UI framework that owns this tree.
     ///
     /// On Windows, this is exposed through `UIA_FrameworkIdPropertyId`.
@@ -743,7 +750,10 @@ impl<T: AccessWindow, U: AccessNodeContext> AccessTreeInternal<T, U> {
             focused_nodes: HashMap::default(),
             framework_name: String::new(),
             platform: Rc::new(BlankPlatform::new()),
-            on_access_event: Rc::new(|_, _, _| Ok(())),
+            on_access_event: Rc::new(|_, _, event| match event {
+                AccessEvent::ShowContextMenu => Err(IsshoError::NoContextMenu),
+                _ => Ok(()),
+            }),
         }
     }
 
@@ -1057,6 +1067,7 @@ mod tests {
         name_event_count: Rc<Cell<u32>>,
         value_event_count: Rc<Cell<u32>>,
         changed_children: Rc<RefCell<alloc::vec::Vec<AccessKey>>>,
+        menus: Rc<RefCell<alloc::vec::Vec<(AccessKey, bool)>>>,
     }
 
     impl AccessPlatform<TestWindow, ()> for FocusRecordingPlatform {
@@ -1089,6 +1100,17 @@ mod tests {
         ) -> Result<(), ()> {
             assert!(tree.get_node_mut(node).is_some());
             self.changed_children.borrow_mut().push(node);
+            Ok(())
+        }
+
+        fn menu_visibility_changed(
+            &self,
+            node: AccessKey,
+            visible: bool,
+            tree: &AccessTree<TestWindow, ()>,
+        ) -> Result<(), ()> {
+            assert_eq!(tree.get_node_mut(node).unwrap().role(), Role::Menu);
+            self.menus.borrow_mut().push((node, visible));
             Ok(())
         }
 

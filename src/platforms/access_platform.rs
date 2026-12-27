@@ -28,6 +28,16 @@ pub trait AccessPlatform<T: AccessWindow, U: AccessNodeContext> {
         Ok(())
     }
 
+    /// A menu appeared or is about to leave the accessibility tree.
+    fn menu_visibility_changed(
+        &self,
+        _node: AccessKey,
+        _visible: bool,
+        _tree: &AccessTree<T, U>,
+    ) -> Result<(), ()> {
+        Ok(())
+    }
+
     fn wants_name_changes(&self) -> bool {
         true
     }

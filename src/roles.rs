@@ -130,6 +130,7 @@ impl Role {
             Self::Button
                 | Self::CheckBox
                 | Self::Image
+                | Self::MenuItem
                 | Self::Option
                 | Self::ProgressBar
                 | Self::RadioButton

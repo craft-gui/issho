@@ -34,6 +34,7 @@ pub struct AccessNode<T: AccessNodeContext> {
     enabled: bool,
     heading_level: u8,
     hidden: bool,
+    keyboard_focusable: Option<bool>,
     live_setting: Option<LiveSetting>,
     label: SmolStr,
     role: Role,
@@ -66,6 +67,7 @@ impl<T: AccessNodeContext> Clone for AccessNode<T> {
             enabled: self.enabled,
             heading_level: self.heading_level,
             hidden: self.hidden,
+            keyboard_focusable: self.keyboard_focusable,
             live_setting: self.live_setting,
             label: self.label.clone(),
             role: self.role,
@@ -97,6 +99,7 @@ impl<T: AccessNodeContext> AccessNode<T> {
             enabled: true,
             heading_level: 2,
             hidden: false,
+            keyboard_focusable: None,
             live_setting: None,
             label: SmolStr::default(),
             role: Role::GenericContainer,
@@ -211,7 +214,13 @@ impl<T: AccessNodeContext> AccessNode<T> {
     }
 
     pub fn is_keyboard_focusable(&self) -> bool {
-        self.role.is_keyboard_focusable() || self.is_option()
+        self.keyboard_focusable
+            .unwrap_or_else(|| self.role.is_keyboard_focusable() || self.is_option())
+    }
+
+    /// Override the role's default keyboard focus behavior.
+    pub fn set_keyboard_focusable(&mut self, focusable: Option<bool>) {
+        self.keyboard_focusable = focusable;
     }
 
     pub const fn heading_level(&self) -> u8 {
