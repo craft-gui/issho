@@ -62,6 +62,8 @@ pub enum Role {
 
     Option,
 
+    MenuBar,
+
     /// A container of commands or options.
     Menu,
 

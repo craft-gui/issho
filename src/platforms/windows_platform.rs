@@ -27,7 +27,8 @@ use windows::Win32::UI::Accessibility::{
     UIA_AriaPropertiesPropertyId, UIA_AriaRolePropertyId, UIA_E_NOTSUPPORTED,
     UIA_ExpandCollapseExpandCollapseStatePropertyId, UIA_FullDescriptionPropertyId,
     UIA_HeadingLevelPropertyId, UIA_LocalizedControlTypePropertyId, UIA_SelectionItemIsSelectedPropertyId,
-    UIA_MenuClosedEventId, UIA_MenuOpenedEventId, UiaClientsAreListening, UiaRaiseStructureChangedEvent,
+    OrientationType_Horizontal, UIA_MenuBarControlTypeId, UIA_MenuClosedEventId, UIA_MenuOpenedEventId,
+    UIA_OrientationPropertyId, UiaClientsAreListening, UiaRaiseStructureChangedEvent,
 };
 use windows::Win32::UI::Accessibility::{
     IGridItemProvider, IGridItemProvider_Impl, IGridProvider, IGridProvider_Impl,
@@ -153,6 +154,7 @@ const fn control_type(role: Role) -> i32 {
         Role::TextInput | Role::TextArea => UIA_EditControlTypeId.0,
         Role::List | Role::ListBox | Role::RadioGroup => UIA_ListControlTypeId.0,
         Role::ListItem | Role::Option => UIA_ListItemControlTypeId.0,
+        Role::MenuBar => UIA_MenuBarControlTypeId.0,
         Role::Menu => UIA_MenuControlTypeId.0,
         Role::MenuItem => UIA_MenuItemControlTypeId.0,
         Role::ProgressBar => UIA_ProgressBarControlTypeId.0,
@@ -169,7 +171,21 @@ const fn control_type(role: Role) -> i32 {
 }
 
 fn is_content_element(role: Role) -> bool {
-    role != Role::GenericContainer
+    !matches!(role, Role::GenericContainer | Role::MenuBar)
+}
+
+fn menu_bar_focus_target<T: AccessWindow, U: AccessNodeContext>(
+    tree: &AccessTree<T, U>,
+    node: &crate::AccessNode<U>,
+) -> Option<AccessKey> {
+    if node.role() != Role::MenuBar {
+        return None;
+    }
+    node.children.iter().copied().find(|&key| {
+        tree.get_node(key).is_some_and(|child| {
+            !child.hidden() && child.enabled() && child.is_keyboard_focusable()
+        })
+    })
 }
 
 fn uia_focus<T: AccessWindow, U: AccessNodeContext>(
@@ -1114,6 +1130,9 @@ where
             // Use the default value only if the automation element represents a completely new type of control.
             return Ok(i32_variant(control_type(role)));
         }
+        if property_id == UIA_OrientationPropertyId && role == Role::MenuBar {
+            return Ok(i32_variant(OrientationType_Horizontal.0));
+        }
         if property_id == UIA_IsControlElementPropertyId {
             // Identifies the IsControlElement property, which is a Boolean value that specifies
             // whether the element appears in the control view of the automation element tree.
@@ -1143,7 +1162,9 @@ where
             return Ok(bool_variant(node.enabled()));
         }
         if property_id == UIA_IsKeyboardFocusablePropertyId {
-            return Ok(bool_variant(node.is_keyboard_focusable()));
+            return Ok(bool_variant(
+                node.is_keyboard_focusable() || menu_bar_focus_target(&access_tree, &node).is_some(),
+            ));
         }
         if property_id == UIA_IsOffscreenPropertyId && role == Role::Option {
             let bounds = node.bounding_rect();
@@ -1499,7 +1520,11 @@ where
         let root = tree
             .get_node_root(self.node)
             .ok_or_else(element_not_available)?;
-        let node = tree.get_node(self.node).ok_or_else(element_not_available)?;
+        let target = tree
+            .get_node(self.node)
+            .and_then(|node| menu_bar_focus_target(&tree, &node))
+            .unwrap_or(self.node);
+        let node = tree.get_node(target).ok_or_else(element_not_available)?;
         let id = node.id();
         let request_keyboard_focus = node.role() != Role::Window && node.is_keyboard_focusable();
         drop(node);
@@ -1512,20 +1537,20 @@ where
             // Issho tracks accessibility focus. The toolkit must also route
             // keyboard input to the widget that received this request.
             let outer = self.platform.focus_request.replace(Some(id));
-            let result = tree.dispatch_access_event(self.node, AccessEvent::Focus);
+            let result = tree.dispatch_access_event(target, AccessEvent::Focus);
             self.platform.focus_request.set(outer);
             result.map_err(|_| element_not_available())?;
 
             // A synchronous handler can remove, hide, move or disable the
             // target, or redirect focus to a different widget.
-            self.enabled_action_target()?;
-            if tree.get_node_root(self.node) != Some(root) {
+            ensure_enabled(&tree, target)?;
+            if tree.get_node_root(target) != Some(root) || tree.navigation_target(target) != Some(target) {
                 return Err(element_not_available());
             }
         }
         if tree.get_focus(root) == previous {
             // Preserve retained focus for clients without a focus handler.
-            tree.set_focus(root, Some(self.node));
+            tree.set_focus(root, Some(target));
         }
         Ok(())
     }

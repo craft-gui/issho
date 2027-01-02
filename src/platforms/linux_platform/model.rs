@@ -476,6 +476,7 @@ fn atspi_role(role: crate::Role, named: bool) -> Role {
         R::List => Role::List,
         R::ListItem | R::Option => Role::ListItem,
         R::ListBox => Role::ListBox,
+        R::MenuBar => Role::MenuBar,
         R::Menu => Role::Menu,
         R::MenuItem => Role::MenuItem,
         R::ProgressBar => Role::ProgressBar,

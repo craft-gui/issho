@@ -772,6 +772,15 @@ impl Element {
         if !self.kind().is_node() {
             return Some(NSString::from_str("AXScrollBar"));
         }
+        if node.role == Role::MenuItem {
+            let tree = self.tree()?;
+            if tree.filtered_parent(self.key())
+                .and_then(|parent| tree.state(parent))
+                .is_some_and(|parent| parent.role == Role::MenuBar)
+            {
+                return Some(NSString::from_str("AXMenuBarItem"));
+            }
+        }
         let scrollable = matches!(node.scroll, ScrollData::ScrollContainer(_));
         Some(NSString::from_str(role_name(
             node.role,
@@ -862,6 +871,7 @@ fn role_name(role: Role, scrollable: bool, selectable: bool) -> &'static str {
         Role::List | Role::ListBox => "AXList",
         Role::ListItem if !selectable => "AXGroup",
         Role::ListItem | Role::Row => "AXRow",
+        Role::MenuBar => "AXMenuBar",
         Role::Menu => "AXMenu",
         Role::MenuItem => "AXMenuItem",
         Role::ProgressBar => "AXProgressIndicator",
